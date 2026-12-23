@@ -1,0 +1,442 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>CasaFit 3D — Treino em Casa com 2×5kg</title>
+    <meta
+      name="description"
+      content="227 exercícios em 3D para treinar em casa usando apenas peso corporal, dois halteres de 5kg e apoios domésticos. Fichas prontas, modo treino guiado e cronômetro."
+    />
+    <meta name="theme-color" content="#e2543b" />
+    <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <header id="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 128 128" fill="none">
+            <rect width="128" height="128" rx="28" fill="currentColor" opacity="0.12" />
+            <rect x="18" y="42" width="16" height="44" rx="6" fill="#e2543b" />
+            <rect x="36" y="32" width="13" height="64" rx="5" fill="currentColor" />
+            <rect x="49" y="56" width="30" height="16" rx="4" fill="currentColor" opacity="0.7" />
+            <rect x="79" y="32" width="13" height="64" rx="5" fill="currentColor" />
+            <rect x="94" y="42" width="16" height="44" rx="6" fill="#e2543b" />
+          </svg>
+        </span>
+        <div>
+          <h1 class="brand-title">CasaFit 3D</h1>
+          <span class="brand-sub">Treino em casa · 2×5kg</span>
+        </div>
+      </div>
+
+      <nav class="nav-tabs" aria-label="Navegação principal">
+        <button id="tab-catalog" class="nav-tab" data-view="catalog" aria-pressed="true">
+          Catálogo 3D <span id="badge-catalog" class="tab-pill">227</span>
+        </button>
+        <button id="tab-workouts" class="nav-tab" data-view="workouts" aria-pressed="false">
+          Fichas & Treino <span id="badge-active" class="tab-pill pill-live" hidden>Ao vivo</span>
+        </button>
+        <button id="tab-history" class="nav-tab" data-view="history" aria-pressed="false">
+          Histórico <span id="badge-history" class="tab-pill">0</span>
+        </button>
+      </nav>
+
+      <div class="top-actions">
+        <button id="btn-resume-pill" class="btn-accent-sm" hidden>Retomar treino</button>
+        <button id="btn-sound" class="icon-btn" title="Som do cronômetro" aria-label="Alternar som do cronômetro" aria-pressed="true">
+          <svg id="icon-sound-on" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+          </svg>
+          <svg id="icon-sound-off" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" hidden>
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <line x1="23" y1="9" x2="17" y2="15"></line>
+            <line x1="17" y1="9" x2="23" y2="15"></line>
+          </svg>
+        </button>
+        <button id="btn-theme" class="icon-btn" title="Alternar tema claro/escuro" aria-label="Alternar tema">
+          <svg id="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" hidden>
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <svg id="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <div id="app-shell" data-mode="catalog">
+      <!-- SIDEBAR CATÁLOGO -->
+      <aside id="library" aria-label="Biblioteca de exercícios">
+        <div class="library-controls">
+          <div class="search-wrap">
+            <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input
+              id="search"
+              type="search"
+              placeholder="Buscar (PT-BR ou inglês)..."
+              aria-label="Buscar exercícios"
+              autocomplete="off"
+            />
+          </div>
+
+          <div class="gear-pills" role="group" aria-label="Filtrar por equipamento">
+            <button class="filter-pill" data-gear="" aria-pressed="true">Todos</button>
+            <button class="filter-pill" data-gear="peso-corporal" aria-pressed="false">Corpo</button>
+            <button class="filter-pill" data-gear="1-halter" aria-pressed="false">1×5kg</button>
+            <button class="filter-pill" data-gear="2-halteres" aria-pressed="false">2×5kg</button>
+          </div>
+
+          <div class="filter-selects">
+            <select id="filter-muscle" aria-label="Filtrar por músculo">
+              <option value="">Todos os músculos</option>
+            </select>
+            <select id="filter-support" aria-label="Filtrar por apoio de casa">
+              <option value="">Qualquer apoio</option>
+              <option value="nenhum">Só chão (sem apoio)</option>
+              <option value="cadeira-sofa">Cadeira / Sofá</option>
+              <option value="parede">Parede</option>
+              <option value="degrau">Degrau / Livro</option>
+              <option value="toalha">Toalha / Piso liso</option>
+              <option value="bastao">Cabo de vassoura</option>
+            </select>
+          </div>
+
+          <div class="category-row">
+            <div class="cat-pills" role="group" aria-label="Categoria">
+              <button class="cat-pill" data-cat="" aria-pressed="true">Todos</button>
+              <button class="cat-pill" data-cat="forca" aria-pressed="false">Força</button>
+              <button class="cat-pill" data-cat="cardio" aria-pressed="false">Cardio</button>
+              <button class="cat-pill" data-cat="mobilidade" aria-pressed="false">Mobilidade</button>
+              <button class="cat-pill" data-cat="favoritos" aria-pressed="false">★</button>
+            </div>
+            <p id="count" role="status"></p>
+          </div>
+        </div>
+
+        <ul id="list" aria-label="Lista de exercícios filtrados"></ul>
+      </aside>
+
+      <!-- PALCO 3D COMPARTILHADO (Catálogo + Treino Guiado) -->
+      <main id="stage-area">
+        <div id="stage-top">
+          <div class="ex-heading">
+            <div class="ex-title-row">
+              <h2 id="ex-name">Carregando...</h2>
+              <span id="ex-original" class="ex-original"></span>
+            </div>
+            <div id="ex-badges" class="meta-badges"></div>
+            <div id="muscles" class="chips" role="group" aria-label="Músculos trabalhados"></div>
+          </div>
+
+          <div class="stage-tools">
+            <button id="btn-tip-toggle" class="tool-btn" aria-expanded="true" title="Ver dica para 2×5kg">
+              Dica 5kg
+            </button>
+            <button id="btn-fav" class="tool-btn" aria-pressed="false" title="Favoritar exercício">
+              ★
+            </button>
+            <button id="btn-add-to-workout" class="tool-btn" title="Adicionar exercício a uma ficha">
+              + Ficha
+            </button>
+            <button id="btn-reset-cam" class="tool-btn" title="Centralizar câmera 3D">
+              ↺
+            </button>
+          </div>
+        </div>
+
+        <div id="tip-banner" class="tip-banner" hidden>
+          <span class="tip-label">2×5kg</span>
+          <p id="tip-text"></p>
+        </div>
+
+        <div class="canvas-wrap">
+          <canvas id="stage" aria-label="Visualização 3D do exercício. Arraste para girar e use o scroll para aproximar."></canvas>
+          <p id="message" role="alert" hidden></p>
+          <div id="mistake-banner" class="mistake-banner" hidden>
+            <span id="mistake-dot" class="mistake-dot"></span>
+            <span id="mistake-status"></span>
+            <button id="btn-mistake-toggle" class="btn-inline">Ver forma correta</button>
+            <button id="btn-mistake-clear" class="btn-inline-ghost">Sair</button>
+          </div>
+        </div>
+
+        <div id="stage-bottom">
+          <div id="mistakes-wrap" class="mistakes-wrap">
+            <span class="mistakes-caption">Erros comuns:</span>
+            <div id="mistakes" class="chips" role="group" aria-label="Comparar erros comuns"></div>
+          </div>
+
+          <div id="transport">
+            <button id="previous" class="t-btn" aria-label="Exercício anterior" title="Anterior">‹</button>
+            <button id="play" class="t-btn t-play">Pausar</button>
+            <button id="next" class="t-btn" aria-label="Próximo exercício" title="Próximo">›</button>
+            <input id="time" type="range" min="0" value="0" aria-label="Quadro da animação" />
+            <output id="frame"></output>
+            <select id="speed" aria-label="Velocidade da animação">
+              <option value="0.25">0.25×</option>
+              <option value="0.5">0.5×</option>
+              <option value="1" selected>1×</option>
+              <option value="2">2×</option>
+            </select>
+          </div>
+        </div>
+      </main>
+
+      <!-- PAINEL DO TREINO GUIADO (ao lado do Palco 3D quando em modo runner) -->
+      <aside id="runner-panel" aria-label="Painel do treino em andamento" hidden>
+        <div class="runner-header">
+          <div>
+            <p id="runner-workout-name" class="runner-title"></p>
+            <p id="runner-progress-label" class="runner-sub"></p>
+          </div>
+          <div class="runner-header-actions">
+            <span id="runner-elapsed" class="mono-pill">00:00</span>
+            <button id="btn-runner-exit" class="btn-ghost-sm" title="Voltar para fichas">Fichas</button>
+          </div>
+        </div>
+
+        <div class="runner-progress-track">
+          <div id="runner-progress-fill" class="runner-progress-fill"></div>
+        </div>
+
+        <!-- Timer de descanso -->
+        <section id="rest-card" class="timer-card" hidden aria-live="polite">
+          <div class="timer-top">
+            <div>
+              <span class="timer-kicker">Descanso</span>
+              <strong id="rest-display" class="timer-value">01:00</strong>
+            </div>
+            <div class="timer-btns">
+              <button id="btn-rest-minus" class="btn-ghost-sm">-15s</button>
+              <button id="btn-rest-plus" class="btn-ghost-sm">+15s</button>
+              <button id="btn-rest-skip" class="btn-accent-sm">Pular</button>
+            </div>
+          </div>
+          <div class="timer-bar"><div id="rest-bar-fill" class="timer-bar-fill"></div></div>
+        </section>
+
+        <!-- Timer de isometria -->
+        <section id="hold-card" class="timer-card timer-card-hold" hidden aria-live="polite">
+          <div class="timer-top">
+            <div>
+              <span class="timer-kicker">Cronômetro de isometria</span>
+              <strong id="hold-display" class="timer-value">00:30</strong>
+            </div>
+            <div class="timer-btns">
+              <button id="btn-hold-toggle" class="btn-accent-sm">Iniciar</button>
+              <button id="btn-hold-reset" class="btn-ghost-sm">Zerar</button>
+            </div>
+          </div>
+        </section>
+
+        <div class="runner-body">
+          <div id="runner-cue-box" class="runner-cue"></div>
+
+          <div class="sets-header">
+            <span>Séries do exercício</span>
+            <button id="btn-add-set" class="btn-ghost-sm">+ Série extra</button>
+          </div>
+          <div id="runner-sets" class="sets-list"></div>
+
+          <details class="runner-queue">
+            <summary>Roteiro completo do treino</summary>
+            <ol id="runner-queue-list"></ol>
+          </details>
+        </div>
+
+        <div class="runner-footer">
+          <button id="btn-runner-prev" class="btn-secondary">← Anterior</button>
+          <button id="btn-runner-next" class="btn-primary">Próximo →</button>
+        </div>
+      </aside>
+
+      <!-- VIEW FICHAS DE TREINO -->
+      <section id="workouts-view" class="page-view" hidden aria-label="Fichas de treino">
+        <div class="page-container">
+          <div class="page-header">
+            <div>
+              <h2>Fichas para Casa (2×5kg)</h2>
+              <p class="page-lead">
+                Treinos prontos otimizados para peso corporal, dois halteres de 5kg e apoios de casa — ou monte suas próprias fichas.
+              </p>
+            </div>
+            <button id="btn-new-workout" class="btn-primary">+ Nova ficha</button>
+          </div>
+
+          <div id="active-session-banner" class="resume-banner" hidden>
+            <div>
+              <span class="resume-kicker">Treino em andamento</span>
+              <strong id="resume-banner-title"></strong>
+              <span id="resume-banner-meta" class="resume-meta"></span>
+            </div>
+            <div class="resume-actions">
+              <button id="btn-banner-discard" class="btn-ghost-sm">Descartar</button>
+              <button id="btn-banner-resume" class="btn-primary">Continuar treino</button>
+            </div>
+          </div>
+
+          <div id="custom-workouts-section" hidden>
+            <h3 class="section-heading">Minhas fichas</h3>
+            <div id="custom-workouts-grid" class="workouts-grid"></div>
+          </div>
+
+          <h3 class="section-heading">Fichas prontas</h3>
+          <div id="preset-workouts-grid" class="workouts-grid"></div>
+        </div>
+      </section>
+
+      <!-- VIEW HISTÓRICO & PROGRESSO -->
+      <section id="history-view" class="page-view" hidden aria-label="Histórico e progresso">
+        <div class="page-container">
+          <div class="page-header">
+            <div>
+              <h2>Histórico & Progresso</h2>
+              <p class="page-lead">
+                Salvo localmente neste navegador. Exporte um backup em JSON sempre que quiser sincronizar com o celular ou outro computador.
+              </p>
+            </div>
+            <div class="backup-actions">
+              <button id="btn-export-backup" class="btn-secondary">Exportar JSON</button>
+              <label class="btn-secondary file-btn">
+                Importar JSON
+                <input id="input-import-backup" type="file" accept="application/json" hidden />
+              </label>
+            </div>
+          </div>
+
+          <div id="stats-grid" class="stats-grid"></div>
+
+          <div class="history-layout">
+            <div class="panel-card">
+              <h3>Séries por grupo muscular</h3>
+              <div id="muscle-bars" class="muscle-bars"></div>
+            </div>
+
+            <div class="panel-card">
+              <h3>Sessões registradas</h3>
+              <div id="history-list" class="history-list"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- MODAL: MONTADOR DE FICHA -->
+    <dialog id="modal-builder" class="modal">
+      <form id="form-builder" method="dialog" class="modal-card modal-wide">
+        <header class="modal-header">
+          <h3 id="builder-title">Nova ficha personalizada</h3>
+          <button type="button" class="icon-btn" data-close="modal-builder" aria-label="Fechar">✕</button>
+        </header>
+
+        <div class="modal-body builder-body">
+          <div class="form-row-2">
+            <label class="field">
+              <span>Nome da ficha</span>
+              <input id="builder-name" type="text" required maxlength="60" placeholder="Ex: Superiores Casa A" />
+            </label>
+            <label class="field">
+              <span>Duração estimada (min)</span>
+              <input id="builder-duration" type="number" min="5" max="120" value="30" required />
+            </label>
+          </div>
+
+          <label class="field">
+            <span>Descrição curta</span>
+            <input id="builder-subtitle" type="text" maxlength="120" placeholder="Ex: Foco em peito, costas e ombros com 2×5kg" />
+          </label>
+
+          <div class="builder-split">
+            <div class="builder-col">
+              <label class="field">
+                <span>Adicionar exercício do catálogo</span>
+                <input id="builder-search" type="search" placeholder="Filtrar nos 227 exercícios..." autocomplete="off" />
+              </label>
+              <ul id="builder-picker" class="picker-list"></ul>
+            </div>
+
+            <div class="builder-col">
+              <div class="sets-header">
+                <span>Exercícios da ficha (<strong id="builder-count">0</strong>)</span>
+              </div>
+              <div id="builder-items" class="builder-items"></div>
+            </div>
+          </div>
+        </div>
+
+        <footer class="modal-footer">
+          <button type="button" class="btn-secondary" data-close="modal-builder">Cancelar</button>
+          <button type="submit" class="btn-primary">Salvar ficha</button>
+        </footer>
+      </form>
+    </dialog>
+
+    <!-- MODAL: ADICIONAR EXERCÍCIO A UMA FICHA -->
+    <dialog id="modal-quick-add" class="modal">
+      <div class="modal-card">
+        <header class="modal-header">
+          <h3>Adicionar à ficha</h3>
+          <button type="button" class="icon-btn" data-close="modal-quick-add" aria-label="Fechar">✕</button>
+        </header>
+        <div class="modal-body">
+          <p id="quick-add-ex-name" class="quick-add-ex"></p>
+          <div id="quick-add-list" class="quick-add-list"></div>
+          <button id="btn-quick-add-new" type="button" class="btn-secondary full-width">+ Criar nova ficha com este exercício</button>
+        </div>
+      </div>
+    </dialog>
+
+    <!-- MODAL: RESUMO DE CONCLUSÃO DO TREINO -->
+    <dialog id="modal-summary" class="modal">
+      <form id="form-summary" method="dialog" class="modal-card">
+        <header class="modal-header">
+          <h3>Treino concluído</h3>
+          <button type="button" class="icon-btn" data-close="modal-summary" aria-label="Fechar">✕</button>
+        </header>
+        <div class="modal-body">
+          <p id="summary-workout-name" class="summary-title"></p>
+          <div id="summary-metrics" class="summary-metrics"></div>
+          <label class="field">
+            <span>Anotação rápida (opcional)</span>
+            <textarea
+              id="summary-notes"
+              rows="3"
+              maxlength="280"
+              placeholder="Ex: Búlgaro com 2×5kg ficou pesado na 3ª série; aumentar pausa no floor press."
+            ></textarea>
+          </label>
+        </div>
+        <footer class="modal-footer">
+          <button type="button" class="btn-secondary" data-close="modal-summary">Continuar ajustando</button>
+          <button type="submit" class="btn-primary">Salvar no histórico</button>
+        </footer>
+      </form>
+    </dialog>
+
+    <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

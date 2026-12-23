@@ -1,0 +1,18 @@
+{
+  "name": "CasaFit 3D — Treino em Casa (2×5kg)",
+  "short_name": "CasaFit 3D",
+  "description": "227 exercícios em 3D para treinar em casa com peso corporal e dois halteres de 5kg.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#141518",
+  "theme_color": "#e2543b",
+  "lang": "pt-BR",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
